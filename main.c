@@ -1,19 +1,20 @@
 ﻿#define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
+#include "delay.h"
 #include <stdio.h>
 
 void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uint32 frameCount) {
-const float* in  = (const float*)pInput;
-float* out       = (float*)pOutput;
+    const float* in = (const float*)pInput;
+    float* out      = (float*)pOutput;
 
-(void)pDevice;
-if (in == NULL || out == NULL) {
-    return;
-}
+    (void)pDevice;
+    if (in == NULL || out == NULL) {
+        return;
+    }
 
-for (ma_uint32 i = 0; i < frameCount; i++) {
-    out[i] = in[i];
-}
+    for (ma_uint32 i = 0; i < frameCount; i++) {
+        out[i] = delay_process_sample(in[i]);
+    }
 }
 
 int main(void) {
